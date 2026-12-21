@@ -21,11 +21,11 @@ set -a; source .env; set +a; uv run python tests/test_client.py   # + appels ré
 
 ## Déclarer pour plusieurs opérateurs
 
-Le même nom d'utilisateur et la même clé servent pour tous les opérateurs de l'utilisateur API. L'opérateur pour lequel agit un appel est choisi par son Web Service Access Identifier, un par opérateur (`EUDR_OAI_VENTE_UNIQUE`, `EUDR_OAI_CAFOM_DISTRIBUTION`) :
+Le même nom d'utilisateur et la même clé servent pour tous les opérateurs de l'utilisateur API. L'opérateur pour lequel agit un appel est choisi par son Web Service Access Identifier, un par opérateur (`EUDR_OAI_OPERATOR_A`, `EUDR_OAI_OPERATOR_B`) :
 
 ```python
-vu = EudrClient(user, key, Environment.PRODUCTION, operator_access_identifier=os.environ["EUDR_OAI_VENTE_UNIQUE"])
-cafom = EudrClient(user, key, Environment.PRODUCTION, operator_access_identifier=os.environ["EUDR_OAI_CAFOM_DISTRIBUTION"])
+operator_a = EudrClient(user, key, Environment.PRODUCTION, operator_access_identifier=os.environ["EUDR_OAI_OPERATOR_A"])
+operator_b = EudrClient(user, key, Environment.PRODUCTION, operator_access_identifier=os.environ["EUDR_OAI_OPERATOR_B"])
 ```
 
 Où trouver l'identifiant : EUDR Information System > Directory > Operators > [opérateur] > Operator Identifiers.
