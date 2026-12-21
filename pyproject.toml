@@ -1,0 +1,6 @@
+[project]
+name = "eudr-api-client"
+version = "0.1.0"
+description = "Client SOAP EUDR (portage Python de eudr-api-client PHP)"
+requires-python = ">=3.9"
+dependencies = ["zeep>=4.3"]
